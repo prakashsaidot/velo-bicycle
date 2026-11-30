@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In & Admin Portal | VELO COMMUTER</title>
+  <meta name="description" content="Sign in to your VELO COMMUTER account or access the Store Owner Admin Dashboard.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.08), transparent 60%), #0b0f14;
+      position: relative;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(18, 24, 33, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(16, 185, 129, 0.05);
+      position: relative;
+      z-index: 2;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .auth-brand .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0f14;
+      font-size: 1.4rem;
+    }
+    .auth-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    .role-toggle-bar {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .role-toggle-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .role-toggle-btn.active {
+      background: #10b981;
+      color: #0b0f14;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .auth-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .auth-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .auth-input-wrapper i.field-icon {
+      position: absolute;
+      left: 14px;
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    .auth-input-wrapper input {
+      width: 100%;
+      background: rgba(11, 15, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 13px 44px 13px 42px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .auth-input-wrapper input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .auth-input-wrapper .toggle-pw-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      font-size: 1.1rem;
+    }
+    .auth-extras {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .auth-extras label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .auth-extras a {
+      color: #10b981;
+      text-decoration: none;
+    }
+    .btn-submit-auth {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #0b0f14;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+    }
+    .btn-submit-auth:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+    }
+    .demo-credentials-card {
+      margin-top: 24px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px dashed rgba(16, 185, 129, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.85rem;
+    }
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #10b981;
+      font-weight: 700;
+    }
+    .demo-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-demo-quick {
+      flex: 1;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-demo-quick:hover {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: #10b981;
+      color: #10b981;
+    }
+    .auth-footer-nav {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .auth-footer-nav a {
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .alert-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 10px;
+    }
+    .alert-banner.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+    .alert-banner.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page-wrapper">
+    <div class="auth-container">
+      
+      <div class="auth-header">
+        <a href="index.html" class="auth-brand">
+          <div class="brand-icon"><i class="ri-riding-line"></i></div>
+          <span>VELO<span style="color:#10b981;">.COMMUTER</span></span>
+        </a>
+        <h1 class="auth-title" id="auth-title-text">Store Owner Admin Portal</h1>
+        <p class="auth-subtitle" id="auth-subtitle-text">Manage orders, payment status, assembly queue & shop metrics.</p>
+      </div>
+
+      <!-- Role Toggle: Admin vs Customer -->
+      <div class="role-toggle-bar">
+        <button type="button" class="role-toggle-btn active" id="btn-role-admin" data-role="admin">
+          <i class="ri-shield-user-line"></i> Store Owner (Admin)
+        </button>
+        <button type="button" class="role-toggle-btn" id="btn-role-customer" data-role="customer">
+          <i class="ri-user-smile-line"></i> Rider (Customer)
+        </button>
+      </div>
+
+      <div class="alert-banner" id="auth-alert"></div>
+
+      <form class="auth-form" id="auth-form">
+        <div class="auth-field">
+          <label for="email-input">Email Address</label>
+          <div class="auth-input-wrapper">
+            <i class="ri-mail-line field-icon"></i>
+            <input type="email" id="email-input" required value="owner@velocommuter.in" placeholder="name@velocommuter.in">
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="password-input">Password</label>
+          <div class="auth-input-wrapper">
+            <i class="ri-lock-line field-icon"></i>
+            <input type="password" id="password-input" required value="admin123" placeholder="••••••••">
+            <button type="button" class="toggle-pw-btn" id="btn-toggle-pw"><i class="ri-eye-line"></i></button>
+          </div>
+        </div>
+
+        <div class="auth-extras">
+          <label>
+            <input type="checkbox" id="remember-me" checked>
+            <span>Keep me signed in</span>
+          </label>
+          <a href="#" id="forgot-pw-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit-auth" id="btn-submit">
+          <i class="ri-login-box-line"></i> <span id="btn-submit-text">Enter Admin Dashboard</span>
+        </button>
+      </form>
+
+      <!-- 1-Click Fast Demo Logins -->
+      <div class="demo-credentials-card">
+        <div class="demo-header">
+          <span><i class="ri-flashlight-line"></i> Quick 1-Click Demo Login</span>
+        </div>
+        <div class="demo-btn-group">
+          <button type="button" class="btn-demo-quick" id="btn-demo-admin">
+            <i class="ri-shield-keyhole-line"></i> Store Owner
+          </button>
+          <button type="button" class="btn-demo-quick" id="btn-demo-customer">
+            <i class="ri-user-3-line"></i> Demo Rider
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-footer-nav">
+        <a href="index.html"><i class="ri-arrow-left-line"></i> Back to Storefront</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentRole = 'admin';
+
+      const roleAdminBtn = document.getElementById('btn-role-admin');
+      const roleCustomerBtn = document.getElementById('btn-role-customer');
+      const titleText = document.getElementById('auth-title-text');
+      const subtitleText = document.getElementById('auth-subtitle-text');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const submitText = document.getElementById('btn-submit-text');
+      const alertBox = document.getElementById('auth-alert');
+      const authForm = document.getElementById('auth-form');
+      const togglePwBtn = document.getElementById('btn-toggle-pw');
+      const demoAdminBtn = document.getElementById('btn-demo-admin');
+      const demoCustomerBtn = document.getElementById('btn-demo-customer');
+
+      function setRole(role) {
+        currentRole = role;
+        if (role === 'admin') {
+          roleAdminBtn.classList.add('active');
+          roleCustomerBtn.classList.remove('active');
+          titleText.textContent = 'Store Owner Admin Portal';
+          subtitleText.textContent = 'Manage orders, payment status, service & employee records.';
+          submitText.textContent = 'Enter Admin Dashboard';
+          emailInput.value = 'owner@velocommuter.in';
+          passwordInput.value = 'admin123';
+        } else {
+          roleCustomerBtn.classList.add('active');
+          roleAdminBtn.classList.remove('active');
+          titleText.textContent = 'Rider Account Login';
+          subtitleText.textContent = 'Sign in to customize your commuter cycle and shop gear.';
+          submitText.textContent = 'Sign In & Enter Store';
+          emailInput.value = 'maya.verma@citycyclist.in';
+          passwordInput.value = 'rider123';
+        }
+        hideAlert();
+      }
+
+      roleAdminBtn.addEventListener('click', () => setRole('admin'));
+      roleCustomerBtn.addEventListener('click', () => setRole('customer'));
+
+      demoAdminBtn.addEventListener('click', () => {
+        setRole('admin');
+        doLogin('owner@velocommuter.in', 'admin123', 'admin');
+      });
+
+      demoCustomerBtn.addEventListener('click', () => {
+        setRole('customer');
+        doLogin('maya.verma@citycyclist.in', 'rider123', 'customer');
+      });
+
+      // Show/Hide Password
+      togglePwBtn.addEventListener('click', () => {
+        const isPw = passwordInput.type === 'password';
+        passwordInput.type = isPw ? 'text' : 'password';
+        togglePwBtn.innerHTML = isPw ? '<i class="ri-eye-off-line"></i>' : '<i class="ri-eye-line"></i>';
+      });
+
+      function showAlert(msg, type = 'error') {
+        alertBox.className = `alert-banner ${type}`;
+        alertBox.innerHTML = `<i class="${type === 'success' ? 'ri-checkbox-circle-fill' : 'ri-error-warning-fill'}"></i> <span>${msg}</span>`;
+      }
+
+      function hideAlert() {
+        alertBox.className = 'alert-banner';
+        alertBox.innerHTML = '';
+      }
+
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const pw = passwordInput.value.trim();
+        doLogin(email, pw, currentRole);
+      });
+
+      function doLogin(email, pw, role) {
+        if (!email || !pw) {
+          showAlert('Please fill in both email and password.');
+          return;
+        }
+
+        showAlert('Authenticating secure credentials...', 'success');
+
+        setTimeout(() => {
+          if (role === 'admin') {
+            localStorage.setItem('velo_admin_logged_in', 'true');
+            localStorage.setItem('velo_current_user', JSON.stringify({ email, role: 'admin', name: 'Store Owner' }));
+            window.location.href = 'admin.html';
+          } else {
+            localStorage.setItem('velo_customer_logged_in', 'true');
+            localStorage.setItem('velo_current_user', JSON.stringify({ email, role: 'customer', name: 'Maya Verma' }));
+            window.location.href = 'index.html';
+          }
+        }, 600);
+      }
+    });
+  </script>
+</body>
+</html>

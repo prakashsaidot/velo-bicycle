@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Owner Admin Command Center | VELO COMMUTER</title>
+  <meta name="description" content="VELO COMMUTER Store Owner Dashboard - Track orders, live payment status (Online, COD, EMI, UPI), service & appointments, and employee records.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <a href="index.html" class="admin-logo">
+        <i class="ri-riding-line" style="color: #10b981; font-size: 1.5rem;"></i>
+        <span>VELO<span style="color:#10b981;">.ADMIN</span></span>
+      </a>
+      <span class="admin-logo-badge">INDIA</span>
+    </div>
+
+    <nav class="admin-nav">
+      <a href="#orders-section" class="admin-nav-item active">
+        <i class="ri-shopping-cart-2-line"></i>
+        <span>Orders & Payments</span>
+        <span class="nav-count" id="nav-orders-count">4</span>
+      </a>
+      <a href="#appointments-section" class="admin-nav-item">
+        <i class="ri-tools-line"></i>
+        <span>Service & Appointment</span>
+        <span class="nav-count" id="nav-appointments-count">3</span>
+      </a>
+      <a href="#employees-section" class="admin-nav-item">
+        <i class="ri-team-line"></i>
+        <span>Employee Records</span>
+        <span class="nav-count" id="nav-employees-count">5</span>
+      </a>
+      <a href="index.html" class="admin-nav-item" target="_blank">
+        <i class="ri-store-2-line"></i>
+        <span>Live Storefront</span>
+        <i class="ri-external-link-line" style="margin-left:auto; font-size:0.9rem;"></i>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <div class="owner-avatar">VK</div>
+      <div class="owner-meta">
+        <div class="owner-name">Velo Store Owner</div>
+        <div class="owner-role">Master Admin</div>
+      </div>
+      <button type="button" class="btn-admin-logout" id="btn-admin-logout" title="Sign Out">
+        <i class="ri-logout-box-r-line"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Dashboard Container -->
+  <main class="admin-main">
+
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="admin-topbar-title">
+        <h2>Store Owner Command Center</h2>
+        <span>Manage customer orders, track payments (COD, Online, EMI, UPI), service appointments &amp; employee records.</span>
+      </div>
+      <div class="admin-topbar-actions">
+        <a href="index.html" class="btn-action-pill primary">
+          <i class="ri-store-line"></i> Customer Store
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Business KPIs Strip -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>TOTAL COLLECTED REVENUE</span>
+            <div class="kpi-icon-box"><i class="ri-currency-line"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-revenue">₹0</div>
+          <div class="kpi-sub up"><i class="ri-arrow-up-line"></i> Verified online, UPI &amp; collected cash</div>
+        </div>
+
+        <div class="kpi-card warning">
+          <div class="kpi-header">
+            <span>PENDING CASH ON DELIVERY (COD)</span>
+            <div class="kpi-icon-box"><i class="ri-hand-coin-line"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-cod">₹0</div>
+          <div class="kpi-sub">Cash to collect upon doorstep delivery</div>
+        </div>
+
+        <div class="kpi-card info">
+          <div class="kpi-header">
+            <span>TOTAL STORE ORDERS</span>
+            <div class="kpi-icon-box"><i class="ri-file-list-3-line"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-orders">0</div>
+          <div class="kpi-sub">Across all payment channels</div>
+        </div>
+
+        <div class="kpi-card purple">
+          <div class="kpi-header">
+            <span>MONTHLY STAFF PAYROLL</span>
+            <div class="kpi-icon-box"><i class="ri-team-line"></i></div>
+          </div>
+          <div class="kpi-val" id="kpi-payroll">₹0</div>
+          <div class="kpi-sub" id="kpi-staff-sub">5 active technicians on floor</div>
+        </div>
+      </section>
+
+      <!-- Orders Management Section -->
+      <section id="orders-section">
+
+        <!-- Filters & Search Toolbar -->
+        <div class="filter-strip">
+          <div class="search-box-wrapper">
+            <i class="ri-search-line"></i>
+            <input type="text" class="search-input" id="admin-search-input" placeholder="Search by customer name, email, pincode, or order ID...">
+          </div>
+
+          <div class="filter-group">
+            <label style="font-size:0.8rem; color:#94a3b8; font-weight:600;"><i class="ri-wallet-3-line"></i> Payment Mode:</label>
+            <select class="filter-select" id="filter-paymode">
+              <option value="all">All Modes (Online, COD, EMI, UPI)</option>
+              <option value="online">Online Card</option>
+              <option value="cod">Cash on Delivery (COD)</option>
+              <option value="emi">0% Interest EMI</option>
+              <option value="upi">UPI / Bank Wire</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label style="font-size:0.8rem; color:#94a3b8; font-weight:600;"><i class="ri-checkbox-circle-line"></i> Payment Status:</label>
+            <select class="filter-select" id="filter-status">
+              <option value="all">All Statuses</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-container" style="margin-top: 16px;">
+          <div class="table-header-bar">
+            <div class="table-header-title">
+              <i class="ri-shopping-bag-3-line" style="color: #10b981;"></i>
+              <span>Live Order Log &amp; Payment Tracking</span>
+            </div>
+            <div style="font-size:0.8rem; color:#94a3b8;">
+              <i class="ri-refresh-line"></i> Real-time sync with storefront checkout
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID &amp; Date</th>
+                  <th>Customer Information</th>
+                  <th>Items &amp; Custom Build Specs</th>
+                  <th>Total &amp; Mode</th>
+                  <th>Payment Status</th>
+                  <th>Fulfillment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <!-- Dynamically populated by js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service & Appointment Section -->
+      <section id="appointments-section">
+        <div class="table-container">
+          <div class="table-header-bar">
+            <div class="table-header-title">
+              <i class="ri-calendar-check-line" style="color: #06b6d4;"></i>
+              <span>Service &amp; Appointment Bookings</span>
+            </div>
+            <div style="font-size:0.8rem; color:#94a3b8;">
+              Booked via customer storefront service &amp; appointment scheduler
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Rider Name &amp; Phone</th>
+                  <th>Service Tier &amp; Cycle Model</th>
+                  <th>Date &amp; Scheduled Slot</th>
+                  <th>Studio Location</th>
+                  <th>Service Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-table-body">
+                <!-- Dynamically populated by js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Employee Records Section -->
+      <section id="employees-section">
+        <div class="table-container">
+          <div class="table-header-bar">
+            <div class="table-header-title">
+              <i class="ri-team-line" style="color: #8b5cf6;"></i>
+              <span>Employee Records, Salary &amp; Assigned Cycles</span>
+            </div>
+            <div style="font-size:0.8rem; color:#94a3b8;">
+              Live mechanic assignments, Indian salary payroll &amp; contact numbers
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Emp ID</th>
+                  <th>Employee Name &amp; Role</th>
+                  <th>Phone Number</th>
+                  <th>Monthly Salary (₹)</th>
+                  <th>Currently Working On Cycle</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="employees-table-body">
+                <!-- Dynamically populated by js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Packing Slip / Invoice Modal -->
+  <div class="admin-modal-overlay" id="admin-slip-modal">
+    <div class="admin-modal-dialog">
+      <button type="button" class="admin-modal-close" id="btn-close-slip-modal">&times;</button>
+      <div id="admin-slip-content">
+        <!-- Rendered by js/admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
